@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffdde8">
+  <meta name="description" content="Una carta de amor para la mujer que eligió volver a creer en nosotros.">
+  <title>Para siempre contigo — mi amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="corazones" aria-hidden="true"></canvas>
+
+  <audio id="cancion-fondo" loop preload="auto">
+    <source src="Ed Sheeran - Perfect.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="fondo">
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+    <div class="orb orb-4" aria-hidden="true"></div>
+  </div>
+
+  <!-- Pantalla 1 -->
+  <main class="pantalla pantalla-inicio" id="pantalla-inicio">
+    <div class="inicio-contenido">
+      <div class="corazon-pulso" aria-hidden="true">
+        <svg viewBox="0 0 100 90" class="corazon-svg">
+          <path d="M50 82 C20 55 0 35 0 20 C0 8 10 0 22 0 C32 0 42 6 50 16 C58 6 68 0 78 0 C90 0 100 8 100 20 C100 35 80 55 50 82Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="inicio-fecha">4 de junio de 2026</p>
+      <p class="inicio-sub">El día en que volviste a creer en nosotros</p>
+      <button type="button" class="btn-amor" aria-label="Comenzar">
+        <span class="btn-text">Para la mujer de mi vida</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Pantalla 2 -->
+  <section class="pantalla pantalla-mensaje oculta" id="pantalla-mensaje" aria-hidden="true">
+    <div class="sello-fecha">
+      <span class="sello-dia">04</span>
+      <span class="sello-mes">Junio</span>
+    </div>
+
+    <h1 class="titulo-mensaje" id="titulo-mensaje" data-texto="mi amor, mi elección, mi futuro">
+      <span class="titulo-typed"></span>
+      <span class="titulo-cursor" aria-hidden="true">|</span>
+    </h1>
+
+    <div class="contenedor-imagen">
+      <div class="imagen-corazon-fondo" aria-hidden="true">
+        <svg viewBox="0 0 100 90" class="corazon-detras">
+          <path d="M50 82 C20 55 0 35 0 20 C0 8 10 0 22 0 C32 0 42 6 50 16 C58 6 68 0 78 0 C90 0 100 8 100 20 C100 35 80 55 50 82Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <img
+        src="mujersinfondo.png"
+        alt="Ilustración: una mano ofrece una rosa al perfil de una mujer"
+        class="imagen-mujer"
+        id="imagen-mujer"
+      >
+    </div>
+
+    <div class="texto-debajo" id="texto-mensaje">
+      <span class="texto-typed"></span>
+      <span class="texto-cursor" aria-hidden="true">|</span>
+    </div>
+
+    <div class="contenedor-botones" id="contenedor-botones">
+      <button type="button" class="btn-secundario btn-icono" id="btn-carta" aria-label="Abrir carta" title="Mi carta para ti">
+        <svg class="icono-boton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16v12H4V6z"/>
+          <path d="M4 6l8 5 8-5"/>
+        </svg>
+        <span class="btn-etiqueta">Carta</span>
+      </button>
+      <button type="button" class="btn-secundario btn-icono" id="btn-promesas" aria-label="Ver promesas" title="Mis promesas">
+        <svg class="icono-boton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l2.4 4.8 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18l.9-5.4L4.2 8.6l5.4-.8L12 3z"/>
+        </svg>
+        <span class="btn-etiqueta">Promesas</span>
+      </button>
+      <button type="button" class="btn-secundario btn-icono" id="btn-futuro" aria-label="Nuestro futuro" title="Nuestro futuro">
+        <svg class="icono-boton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span class="btn-etiqueta">Futuro</span>
+      </button>
+      <button type="button" class="btn-secundario btn-icono" id="btn-video" aria-label="Reproducir video" title="Video">
+        <svg class="icono-boton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="14" rx="2.5"/>
+          <path d="M10 9l6 3-6 3V9z"/>
+        </svg>
+        <span class="btn-etiqueta">Video</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Modal carta -->
+  <div class="modal oculta" id="modal-carta" aria-hidden="true" role="dialog" aria-labelledby="modal-carta-titulo">
+    <div class="modal__overlay" data-cerrar="modal-carta"></div>
+    <div class="modal__ventana modal__ventana--carta">
+      <button type="button" class="modal__cerrar" data-cerrar="modal-carta" aria-label="Cerrar carta">&times;</button>
+      <h2 class="modal__titulo" id="modal-carta-titulo">Para ti, mi vida</h2>
+      <div class="modal__contenido">
+        <p>Mi amor hermoso,</p>
+        <p>Sé que te fallé. Sé que te hice sentir tan mal, tan decepcionada, que llegaste al punto de alejarte de mí. Y no tengo una sola excusa que valga la pena. Solo tengo la verdad: me equivoqué, te lastimé, y el dolor que te causé me persigue cada día. Pero ayer, el 4 de junio, me diste algo que no merecía y que, aun así, recibo con el alma en la mano: otra oportunidad.</p>
+        <p>No lo tomaré a la ligera. No lo tomaré como algo que pueda desperdiciar. Porque tú perdonarme no borra lo que pasó, pero sí enciende una luz nueva en nuestro camino. Y yo juro, con todo lo que soy, que esa mala versión de mí que te falló no volverá a aparecer. Aprenderé de cada error, corregiré cada falla con humildad y con amor, porque no soy perfecto, pero sí estoy decidido a ser el hombre que mereces.</p>
+        <p>Mientras no estábamos juntos, te mostré quién podía ser por ti. Ese hombre — el que te escucha, el que te cuida, el que te elige cada día — es el que quiero ser para siempre. No fue una actuación; fue mi corazón diciéndote la verdad sin palabras: que mi vida ya te eligió a ti.</p>
+        <p>Te amo con una intensidad que no sé cómo poner en una pantalla. Mi corazón ya decidió: quiero que seas tú mi mujer, mi esposa, la madre de mis hijos, la persona con la que quiero envejecer, reír, llorar, construir y soñar. Contigo quiero todo. Contigo quiero la vida entera.</p>
+        <p>Nunca más en mi vida quiero volver a fallarte. No como pareja, no como hombre, no como compañero de tu camino. Si algún día vuelvo a tropezar, lo haré de frente, con honestidad, y haré todo lo humanamente posible por repararlo. Porque tú no eres un capítulo más: eres el libro entero que quiero leer hasta el último suspiro.</p>
+        <p>Gracias por creer en nosotros otra vez. Gracias por no cerrarme la puerta del alma. Esta página es solo un susurro digital comparado con lo que siento, pero cada palabra aquí es real, cada promesa es sincera, y cada latido de mi pecho lleva tu nombre.</p>
+        <p>Te amo infinitamente. Hoy, mañana, y en todos los días que nos queden por vivir.</p>
+        <p class="modal__firma">Con todo mi amor y mi compromiso,<br>Tu Cansón — el hombre que te eligió para siempre ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal promesas -->
+  <div class="modal oculta" id="modal-promesas" aria-hidden="true" role="dialog" aria-labelledby="modal-promesas-titulo">
+    <div class="modal__overlay" data-cerrar="modal-promesas"></div>
+    <div class="modal__ventana modal__ventana--promesas">
+      <button type="button" class="modal__cerrar" data-cerrar="modal-promesas" aria-label="Cerrar promesas">&times;</button>
+      <h2 class="modal__titulo" id="modal-promesas-titulo">Mis promesas para ti</h2>
+      <p class="modal__subtitulo">No son palabras vacías. Son compromisos que llevo tatuados en el alma.</p>
+      <ul class="lista-promesas">
+        <li class="promesa">
+          <span class="promesa__icono" aria-hidden="true">01</span>
+          <div>
+            <h3>Nunca más esa versión de mí</h3>
+            <p>La persona que te falló, que te hizo dudar, que te dolió — esa versión murió. La que queda es la que te demostré cuando luché por recuperarte.</p>
+          </div>
+        </li>
+        <li class="promesa">
+          <span class="promesa__icono" aria-hidden="true">02</span>
+          <div>
+            <h3>Corregir mis errores con amor</h3>
+            <p>No soy perfecto y lo sabemos los dos. Pero cada vez que falle, lo reconoceré, lo arreglaré y volveré a intentarlo mejor que antes.</p>
+          </div>
+        </li>
+        <li class="promesa">
+          <span class="promesa__icono" aria-hidden="true">03</span>
+          <div>
+            <h3>Elegirte todos los días</h3>
+            <p>No solo hoy, no solo porque me perdonaste. Cada mañana quiero despertar sabiendo que eres mi prioridad, mi hogar, mi paz.</p>
+          </div>
+        </li>
+        <li class="promesa">
+          <span class="promesa__icono" aria-hidden="true">04</span>
+          <div>
+            <h3>Cuidar tu corazón</h3>
+            <p>Ya sé lo frágil y lo valioso que es. Lo protegeré con mis acciones, no solo con mis palabras.</p>
+          </div>
+        </li>
+        <li class="promesa">
+          <span class="promesa__icono" aria-hidden="true">05</span>
+          <div>
+            <h3>Ser el hombre de tu vida</h3>
+            <p>El que te acompaña, el que te respeta, el que te ama sin condiciones y el que sueña contigo un futuro hermoso.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal futuro -->
+  <div class="modal oculta" id="modal-futuro" aria-hidden="true" role="dialog" aria-labelledby="modal-futuro-titulo">
+    <div class="modal__overlay" data-cerrar="modal-futuro"></div>
+    <div class="modal__ventana modal__ventana--futuro">
+      <button type="button" class="modal__cerrar" data-cerrar="modal-futuro" aria-label="Cerrar futuro">&times;</button>
+      <h2 class="modal__titulo" id="modal-futuro-titulo">El futuro que sueño contigo</h2>
+      <div class="futuro-timeline">
+        <article class="futuro-item">
+          <span class="futuro-item__punto" aria-hidden="true"></span>
+          <h3>Hoy</h3>
+          <p>Volver a construir la confianza, paso a paso, con hechos y con paciencia. Demostrarte que valió la pena perdonarme.</p>
+        </article>
+        <article class="futuro-item">
+          <span class="futuro-item__punto" aria-hidden="true"></span>
+          <h3>Cada día juntos</h3>
+          <p>Amarte, respetarte, hacerte reír, secarte las lágrimas y ser tu refugio cuando el mundo pese.</p>
+        </article>
+        <article class="futuro-item">
+          <span class="futuro-item__punto" aria-hidden="true"></span>
+          <h3>Nuestra familia</h3>
+          <p>Soñar contigo con un hogar lleno de amor, con hijos que hereden tu luz y tu fuerza, con tardes tranquilas y mañanas llenas de esperanza.</p>
+        </article>
+        <article class="futuro-item futuro-item--destacado">
+          <span class="futuro-item__punto" aria-hidden="true"></span>
+          <h3>Para siempre</h3>
+          <p>Envejecer a tu lado. Ser tu esposo, tu compañero, tu mejor amigo. Que cuando miremos atrás, veamos una vida entera vivida de la mano.</p>
+        </article>
+      </div>
+      <p class="futuro-cierre">Mi corazón ya te eligió. Y no hay vuelta atrás en esa decisión.</p>
+    </div>
+  </div>
+
+  <!-- Modal video -->
+  <div class="modal oculta" id="modal-video" aria-hidden="true" role="dialog" aria-label="Reproducir video">
+    <div class="modal__overlay" data-cerrar="modal-video"></div>
+    <div class="modal__ventana modal__ventana--video">
+      <button type="button" class="modal__cerrar" data-cerrar="modal-video" aria-label="Cerrar video">&times;</button>
+      <div class="modal-video__contenedor">
+        <video class="modal-video__player" id="video-amor" src="Mi amor.mp4" controls playsinline></video>
+        <p class="video-aviso" id="video-aviso">No se pudo cargar el video. Verifica que el archivo <code>Mi amor.mp4</code> esté en esta misma carpeta.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
